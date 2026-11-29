@@ -54,12 +54,12 @@ Requires Python 3.11+.
 
 ```bash
 # Install from GitHub
-uv pip install git+https://github.com/KindTechUK/open-foi
+uv tool install "git+https://github.com/KindTechUK/open-foi"
 
 # Or clone and install locally
 git clone https://github.com/KindTechUK/open-foi.git
 cd open-foi
-uv pip install -e .
+uv tool install .
 ```
 
 ## Quick start
