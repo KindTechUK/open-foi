@@ -180,10 +180,10 @@ cd open-foi
 uv venv && uv pip install -e ".[dev]"
 
 # Run tests
-pytest tests/ -v
+uv run pytest tests/ -v
 
 # Lint
-ruff check src/ tests/
+uv run ruff check src/ tests/
 ```
 
 ## License
