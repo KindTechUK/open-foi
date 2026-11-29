@@ -1,5 +1,38 @@
 # open-foi
 
+Search Freedom of Information requests on WhatDoTheyKnow from the command line, and save what you find.
+
+[Docs](#quick-start) · [Questions and ideas](https://github.com/KindTechUK/uk-open-data/discussions) · [Contribute](https://github.com/KindTechUK/.github/blob/main/CONTRIBUTING.md)
+
+[Billy: Discussions is off on every Kindtech repo today. Turn it on in uk-open-data before this merges, or this link leads nowhere.]
+
+## Try it
+
+You need [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer.
+
+```bash
+uv tool install "git+https://github.com/KindTechUK/open-foi"
+foi search "hate crime" --authority essex_police --max-pages 1 --format summary
+```
+
+The start of what it printed on 29 November 2026:
+
+```text
+Found 19 requests (25 events, 1 pages)
+
+  1. daily hate crime counts (race and religion), September 2025 to October 2026
+     Authority: Essex Police | Status: waiting_response | Days: 0
+     https://www.whatdotheyknow.com/request/daily_hate_crime_counts_race_and_2
+
+  2. East and Southeast Asian (ESEA) Hate Crimes/Incidents Data 2020-25
+     Authority: Essex Police | Status: waiting_response | Days: 174
+     https://www.whatdotheyknow.com/request/east_and_southeast_asian_esea_ha_54
+```
+
+Open a link to read the request and its replies on WhatDoTheyKnow.
+
+## About
+
 A command-line tool for searching Freedom of Information requests on [WhatDoTheyKnow.com](https://www.whatdotheyknow.com), the UK's primary FOI platform powered by [Alaveteli](https://github.com/mysociety/alaveteli).
 
 Built for researchers, journalists, and anyone working with FOI data at scale.
