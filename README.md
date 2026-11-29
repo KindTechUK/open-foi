@@ -4,8 +4,6 @@ Search Freedom of Information requests on WhatDoTheyKnow from the command line, 
 
 [Docs](#quick-start) · [Questions and ideas](https://github.com/KindTechUK/uk-open-data/discussions) · [Contribute](https://github.com/KindTechUK/.github/blob/main/CONTRIBUTING.md)
 
-[Billy: Discussions is off on every Kindtech repo today. Turn it on in uk-open-data before this merges, or this link leads nowhere.]
-
 ## Try it
 
 You need [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer.
