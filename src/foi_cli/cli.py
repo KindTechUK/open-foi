@@ -1,5 +1,7 @@
 """CLI entry point for open-foi."""
 
+import csv
+import io
 import logging
 import sys
 
@@ -98,10 +100,7 @@ def authorities(ctx, search_term, fmt, output_path):
         raise click.ClickException(str(e))
 
     if search_term:
-        lines = csv_text.strip().split("\n")
-        header = lines[0]
-        filtered = [line for line in lines[1:] if search_term.lower() in line.lower()]
-        csv_text = header + "\n" + "\n".join(filtered) + "\n"
+        csv_text = _filter_authorities(csv_text, search_term)
 
     if output_path and fmt is None:
         fmt = detect_format_from_path(output_path)
@@ -113,6 +112,24 @@ def authorities(ctx, search_term, fmt, output_path):
         content = format_authorities_csv(csv_text)
 
     write_output(content, output_path)
+
+
+def _filter_authorities(csv_text: str, search_term: str) -> str:
+    """Keep the header and each authority with search_term in any field.
+
+    Parse the CSV rather than split it into lines: quoted fields such as
+    Notes can hold commas and line breaks.
+    """
+    rows = csv.reader(io.StringIO(csv_text))
+    header = next(rows, None)
+    if header is None:
+        return csv_text
+    term = search_term.lower()
+    buf = io.StringIO()
+    writer = csv.writer(buf, lineterminator="\n")
+    writer.writerow(header)
+    writer.writerows(row for row in rows if any(term in field.lower() for field in row))
+    return buf.getvalue()
 
 
 @cli.group(invoke_without_command=True)
