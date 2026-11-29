@@ -150,7 +150,7 @@ For everything beyond search — full correspondence text, attachments — open 
 
 ## Configuration
 
-Optional config file at `~/.config/foi-cli/config.toml`:
+Optional config file at `~/.config/open-foi/config.toml`:
 
 ```toml
 rate_limit = 1.0          # Seconds between API requests
