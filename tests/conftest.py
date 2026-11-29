@@ -71,6 +71,24 @@ SAMPLE_FEED_EVENT_RESPONSE = {
     "outgoing_message_id": None,
 }
 
+# Shaped like /body/all-authorities.csv: the Notes field is quoted and holds
+# commas and line breaks.
+SAMPLE_AUTHORITIES_CSV = (
+    "Internal ID,Name,Short name,URL name,Tags,Home page,Publication scheme,"
+    "Disclosure log,Notes,Created at,Updated at,Version\n"
+    "3,Liverpool City Council,,liverpool_city_council,local_council,"
+    'https://www.liverpool.gov.uk/,,,"Runs schools, roads and libraries.\n'
+    'Works with Merseyside Police, the fire service and the NHS.",'
+    "2008-02-25 15:43:54 +0000,2026-11-28 04:11:41 +0000,5\n"
+    "29,Metropolitan Police Service (MPS),The Met,the_met,police,"
+    'https://www.met.police.uk/,,,"Police service for Greater London,\n'
+    'except the City of London.",'
+    "2008-02-25 15:43:54 +0000,2026-11-26 04:09:39 +0000,23\n"
+    "113,Manchester City Council,,manchester_city_council,local_council,"
+    'https://www.manchester.gov.uk/,,,"Runs schools, roads and libraries.",'
+    "2008-03-03 18:42:05 +0000,2026-11-28 04:11:41 +0000,15\n"
+)
+
 
 @pytest.fixture
 def sample_event():
