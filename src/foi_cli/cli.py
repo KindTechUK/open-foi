@@ -114,21 +114,28 @@ def authorities(ctx, search_term, fmt, output_path):
     write_output(content, output_path)
 
 
-def _filter_authorities(csv_text: str, search_term: str) -> str:
-    """Keep the header and each authority with search_term in any field.
+NAME_COLUMNS = ("Name", "Short name")
 
-    Parse the CSV rather than split it into lines: quoted fields such as
-    Notes can hold commas and line breaks.
+
+def _filter_authorities(csv_text: str, search_term: str) -> str:
+    """Keep the header and each authority with search_term in its name.
+
+    The name and the short name are searched, not the notes or tags. Parse
+    the CSV rather than split it into lines: quoted fields such as Notes can
+    hold commas and line breaks.
     """
     rows = csv.reader(io.StringIO(csv_text))
     header = next(rows, None)
     if header is None:
         return csv_text
+    columns = [i for i, column in enumerate(header) if column in NAME_COLUMNS]
     term = search_term.lower()
     buf = io.StringIO()
     writer = csv.writer(buf, lineterminator="\n")
     writer.writerow(header)
-    writer.writerows(row for row in rows if any(term in field.lower() for field in row))
+    writer.writerows(
+        row for row in rows if any(i < len(row) and term in row[i].lower() for i in columns)
+    )
     return buf.getvalue()
 
 

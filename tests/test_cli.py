@@ -103,21 +103,6 @@ def test_authorities_search_keeps_quoted_fields_whole(mock_cache_cls, mock_clien
     data = json.loads(result.output)
     assert data == [
         {
-            "Internal ID": "3",
-            "Name": "Liverpool City Council",
-            "Short name": "",
-            "URL name": "liverpool_city_council",
-            "Tags": "local_council",
-            "Home page": "https://www.liverpool.gov.uk/",
-            "Publication scheme": "",
-            "Disclosure log": "",
-            "Notes": "Runs schools, roads and libraries.\n"
-            "Works with Merseyside Police, the fire service and the NHS.",
-            "Created at": "2008-02-25 15:43:54 +0000",
-            "Updated at": "2026-11-28 04:11:41 +0000",
-            "Version": "5",
-        },
-        {
             "Internal ID": "29",
             "Name": "Metropolitan Police Service (MPS)",
             "Short name": "The Met",
@@ -132,3 +117,20 @@ def test_authorities_search_keeps_quoted_fields_whole(mock_cache_cls, mock_clien
             "Version": "23",
         },
     ]
+
+
+@patch("foi_cli.cli.WDTKClient")
+@patch("foi_cli.cli.Cache")
+def test_authorities_search_matches_names_only(mock_cache_cls, mock_client_cls):
+    # Liverpool's notes mention Merseyside Police, but its name does not.
+    mock_client = MagicMock()
+    mock_client.all_authorities_csv.return_value = SAMPLE_AUTHORITIES_CSV
+    mock_client_cls.return_value = mock_client
+    mock_cache_cls.return_value = MagicMock()
+
+    runner = CliRunner()
+    result = runner.invoke(cli, ["authorities", "--search", "police"])
+    assert result.exit_code == 0, result.output
+
+    names = [row["Name"] for row in json.loads(result.output)]
+    assert names == ["Metropolitan Police Service (MPS)"]
